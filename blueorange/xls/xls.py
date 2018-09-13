@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+
 import xlwt
 import base64
 from StringIO import StringIO
@@ -19,6 +20,9 @@ class XlsBuilder:
                 self.styles[style_name] = xlwt.easyxf(style_detail[0])
             else:
                 self.styles[style_name] = xlwt.easyxf(style_detail[0], num_format_str=style_detail[1])
+
+    def set_col_visibility(self, col, visible):
+        self.sheet.col(col - 1).hidden = int(not visible)
 
     def write_cell(self, row, col, data, style):
         """
