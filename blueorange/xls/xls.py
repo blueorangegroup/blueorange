@@ -12,7 +12,7 @@ class XlsBuilder:
         :param sheet_name: nombre de la hoja del libro
         :param styles: diccionario de estilos a utilizar en el libro (nombre y especificacion)
         """
-        self.book = xlwt.Workbook()
+        self.book = xlwt.Workbook(encoding='utf-8')
         self.sheet = self.book.add_sheet(sheet_name)
         self.styles = {}
         for style_name, style_detail in styles.iteritems():
