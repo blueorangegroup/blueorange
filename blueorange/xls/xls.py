@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+
 import xlwt
 import base64
 from StringIO import StringIO
@@ -11,7 +12,7 @@ class XlsBuilder:
         :param sheet_name: nombre de la hoja del libro
         :param styles: diccionario de estilos a utilizar en el libro (nombre y especificacion)
         """
-        self.book = xlwt.Workbook()
+        self.book = xlwt.Workbook(encoding='utf-8')
         self.sheet = self.book.add_sheet(sheet_name)
         self.styles = {}
         for style_name, style_detail in styles.iteritems():
@@ -19,6 +20,9 @@ class XlsBuilder:
                 self.styles[style_name] = xlwt.easyxf(style_detail[0])
             else:
                 self.styles[style_name] = xlwt.easyxf(style_detail[0], num_format_str=style_detail[1])
+
+    def set_col_visibility(self, col, visible):
+        self.sheet.col(col - 1).hidden = int(not visible)
 
     def write_cell(self, row, col, data, style):
         """
