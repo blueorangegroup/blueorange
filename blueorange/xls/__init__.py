@@ -1,2 +1,2 @@
 # -*- coding: utf-8 -*-
-import xls
+from . import xls
