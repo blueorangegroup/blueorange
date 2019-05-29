@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 
 import xlwt
+import io
 import base64
-from StringIO import StringIO
+from six import string_types
 
 
 class XlsBuilder:
@@ -15,7 +16,7 @@ class XlsBuilder:
         self.book = xlwt.Workbook(encoding='utf-8')
         self.sheet = self.book.add_sheet(sheet_name)
         self.styles = {}
-        for style_name, style_detail in styles.iteritems():
+        for style_name, style_detail in styles.items():
             if len(style_detail) == 1:
                 self.styles[style_name] = xlwt.easyxf(style_detail[0])
             else:
@@ -33,7 +34,7 @@ class XlsBuilder:
         :param style: estilo a utilizar
         """
         self.sheet.write(row - 1, col - 1,
-                         xlwt.Formula(data[1:]) if isinstance(data, basestring) and data.startswith('=') else data,
+                         xlwt.Formula(data[1:]) if isinstance(data, string_types) and data.startswith('=') else data,
                          self.styles.get(style))
 
     def write_row(self, row, data, styles):
@@ -51,6 +52,8 @@ class XlsBuilder:
         Genera el archivo con los datos agregados hasta el momento
         :return: archivo encodeado
         """
-        file_data = StringIO()
+        file_data = io.BytesIO()
         self.book.save(file_data)
-        return base64.encodestring(file_data.getvalue())
+        file = base64.b64encode(file_data.getvalue())
+        return file
+
