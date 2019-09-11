@@ -42,7 +42,7 @@ class XlsBuilder:
         :param data: iterable de datos que se escribiran
         :param styles: estilos a utilizar (1 para toda la fila o 1 para cada celda)
         """
-        for i in xrange(len(data)):
+        for i in range(len(data)):
             self.write_cell(row, i + 1, data[i], styles[0] if len(styles) == 1 else styles[i])
 
     def get_file(self):
