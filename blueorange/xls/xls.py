@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
 
-import xlwt
-import io
-import base64
+import xlwt, io, base64
 from six import string_types
 
 

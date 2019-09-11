@@ -17,7 +17,7 @@ setup(
     ],
     keywords='Libreria de procesos genericos',
     packages=find_packages(exclude=['contrib', 'docs', 'tests']),
-    install_requires=[],
+    install_requires=['six', 'xlwt'],
     extras_require={},
     package_data={},
     data_files=[],
