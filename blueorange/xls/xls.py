@@ -54,4 +54,3 @@ class XlsBuilder:
         self.book.save(file_data)
         file = base64.b64encode(file_data.getvalue())
         return file
-
