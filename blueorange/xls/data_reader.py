@@ -16,20 +16,20 @@
 #
 ##############################################################################
 
-COLUMNS_TO_JUMP = [0, 6, 7]
-
 
 class DataReader():
     """ Clase que toma una hoja de Excel y lee los contenidos a una lista de listas """
-    def __init__(self, height):
+    def __init__(self, height, list_colums_to_jump):
         self.header_height = height  # Altura del encabezado (para excluirlo de la lectura)
+        self.columns_to_jump = list_colums_to_jump  # Altura del encabezado (para excluirlo de la lectura)
 
     def read_data(self, sheet):
         rows = []
         for r in range(sheet.nrows - self.header_height):
             cols = []
             for c in range(sheet.ncols):
-                if c in COLUMNS_TO_JUMP:
+                # Saltea columnas del excel
+                if c in self.columns_to_jump:
                     continue
                 val = sheet.cell(r + self.header_height, c).value
                 if type(val) == float and val.is_integer():
