@@ -21,7 +21,7 @@ class DataReader():
     """ Clase que toma una hoja de Excel y lee los contenidos a una lista de listas """
     def __init__(self, height, list_colums_to_jump):
         self.header_height = height  # Altura del encabezado (para excluirlo de la lectura)
-        self.columns_to_jump = list_colums_to_jump  # Altura del encabezado (para excluirlo de la lectura)
+        self.columns_to_jump = list_colums_to_jump  # Columnas a saltear al leer xls (para excluirlo de la lectura)
 
     def read_data(self, sheet):
         rows = []
