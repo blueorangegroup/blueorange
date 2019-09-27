@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='blueorange',
-    version='1.0.2',
+    version='1.1.0',
     description='Libreria de procesos genericos',
     long_description='Libreria de procesos genericos',
     url='',
