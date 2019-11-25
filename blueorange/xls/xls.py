@@ -23,6 +23,17 @@ class XlsBuilder:
     def set_col_visibility(self, col, visible):
         self.sheet.col(col - 1).hidden = int(not visible)
 
+    def merge_cells(self, row_from, row_to, col_from, col_to, name_cell, style):
+        """
+        Unifico varias celdas
+        :param row_from: Numero de desde que fila
+        :param row_to: Numero de hasta que fila
+        :param col_from: Numero de desde que columna
+        :param col_to: Numero de hasta que columna
+        :param style: Estilo a utilizar
+        """
+        self.sheet.write_merge(row_from - 1, row_to - 1, col_from - 1, col_to - 1, name_cell, self.styles.get(style))
+
     def write_cell(self, row, col, data, style):
         """
         Escribe una celda en el archivo
@@ -35,15 +46,16 @@ class XlsBuilder:
                          xlwt.Formula(data[1:]) if isinstance(data, string_types) and data.startswith('=') else data,
                          self.styles.get(style))
 
-    def write_row(self, row, data, styles):
+    def write_row(self, row, data, styles, col=0):
         """
         Escribe una fila entera comenzando por la primera columna
         :param row: numero de la fila a escribir (la primera es la 1)
         :param data: iterable de datos que se escribiran
         :param styles: estilos a utilizar (1 para toda la fila o 1 para cada celda)
+        :param col: numero de la columna inicial
         """
         for i in range(len(data)):
-            self.write_cell(row, i + 1, data[i], styles[0] if len(styles) == 1 else styles[i])
+            self.write_cell(row, i + 1 + col, data[i], styles[0] if len(styles) == 1 else styles[i])
 
     def get_file(self):
         """
