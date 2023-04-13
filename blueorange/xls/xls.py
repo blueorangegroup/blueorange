@@ -20,7 +20,7 @@ import xlwt, io, base64
 from six import string_types
 
 def generate_hyperlink(address, text):
-        return xlwt.Formula('HYPERLINK("{}"; "{}")'.format(address, text))
+    return xlwt.Formula('HYPERLINK("{}"; "{}")'.format(address, text))
 
 
 class XlsBuilder:
